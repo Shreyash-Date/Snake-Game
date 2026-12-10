@@ -83,6 +83,18 @@ section, .infos{
     border-radius: var(--boarder-radius-sm);
 }
 
+.high-score-info{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.btn-clear{
+    font-size: 16px;
+    font-weight: bold;
+}
+
 .board {
     border: 1px solid var(--border-primary-colors);
     flex-grow: 1;
@@ -94,7 +106,7 @@ section, .infos{
 .block{
     width: 40px;
     height: 40px;
-    border: 1px solid var(--border-primary-colors);
+    border-radius: var(--boarder-radius-2xl);
     flex-shrink: 0;
 }
 

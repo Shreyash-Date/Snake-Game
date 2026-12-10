@@ -4,6 +4,9 @@ const startGameModal = document.querySelector('.start-game')
 const gameOverModal = document.querySelector('.game-over')
 const modal = document.querySelector('.modal')
 const restartBtn = document.querySelector('.btn-restart')
+const clearBtn = document.querySelector('.btn-clear')
+const highScoreElement = document.querySelector('#high-score')
+const scoreElement = document.querySelector('#score')
 const blockHeight = 40;
 const blockWidth = 40;
 
@@ -20,6 +23,10 @@ let snake = [
 
 let direction = 'right'
 
+let highScore = localStorage.getItem("highscore") || 0;
+let score = 0;
+
+highScoreElement.innerText = highScore
 
 // for(let i = 0; i < rows * cols; i++){
 //     const block = document.createElement('div');
@@ -51,6 +58,8 @@ function render() {
         head = {x : snake[0].x - 1, y: snake[0].y}
     }
 
+    if(!head) return;
+
     if(head.x < 0 || head.x >= rows || head.y < 0 || head.y >= cols) {
         clearInterval(intervalId)
         modal.style.display = "flex"
@@ -68,6 +77,14 @@ function render() {
         blocks[`${food.x}-${food.y}`].classList.remove('food')
         
         snake.unshift(head)
+
+        score += 10
+        scoreElement.innerText = score
+
+        if(score > highScore) {
+            highScore = score
+            localStorage.setItem('highscore', highScore.toString());
+        }
     }
 
     snake.forEach(segment => {
@@ -78,17 +95,20 @@ function render() {
 
     snake.forEach(segment => {
        blocks[`${segment.x}-${segment.y}`].classList.add('fill')
-       
     })
 }
 
 intervalId = setInterval(() => {
     // render()
-}, 200);
+}, 50);
 
 startBtn.addEventListener('click', () => {
     modal.style.display = "none"
-    intervalId = setInterval(() => { render()}, 300)
+    direction = ''
+    snake.forEach(segment => {
+       blocks[`${segment.x}-${segment.y}`].classList.add('fill')
+    })
+    intervalId = setInterval(() => { render()}, 100)
 })
 
 restartBtn.addEventListener('click', restartGame) // reference function that waits until the user click the button 
@@ -98,6 +118,10 @@ function restartGame() {
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.remove('fill')
     })
+    score = 0;
+
+    highScoreElement.innerText = highScore
+    scoreElement.innerText = score
 
     snake = [{x: 1, y: 3}]
     food = {x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
@@ -105,7 +129,7 @@ function restartGame() {
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.add('fill')
     })
-    intervalId = setInterval(() => {render()}, 300)
+    intervalId = setInterval(() => {render()}, 100)
 
     modal.style.display = 'none'
 }
@@ -120,4 +144,10 @@ addEventListener('keydown', (event) => {
     } else if (event.key == 'ArrowLeft'){
         direction = 'left'
     }
+})
+
+
+clearBtn.addEventListener('click', () => {
+    localStorage.clear("highscore")
+    highScoreElement.innerText = 0
 })
