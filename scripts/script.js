@@ -7,12 +7,18 @@ const restartBtn = document.querySelector('.btn-restart')
 const clearBtn = document.querySelector('.btn-clear')
 const highScoreElement = document.querySelector('#high-score')
 const scoreElement = document.querySelector('#score')
+
+const oneSpeed = document.querySelector('.oneSpeed')
+const twoSpeed = document.querySelector('.twoSpeed')
+const threeSpeed = document.querySelector('.threeSpeed')
+const fourSpeed = document.querySelector('.fourSpeed')
 const blockHeight = 40;
 const blockWidth = 40;
 
 
 const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
+
 let intervalId = null
 let food = {x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols)}
 
@@ -21,7 +27,7 @@ let snake = [
     { x: 1, y: 3 }
 ]
 
-let direction = 'right'
+let direction = '';
 
 let highScore = localStorage.getItem("highscore") || 0;
 let score = 0;
@@ -66,6 +72,8 @@ function render() {
         startGameModal.style.display = "none"
         gameOverModal.style.display = "flex"
         gameOverModal.style.flexDirection = "column"
+        gameOverModal.style.alignItems = "center"
+        gameOverModal.style.gap = "10px"
 
         return;
     }
@@ -98,17 +106,13 @@ function render() {
     })
 }
 
-intervalId = setInterval(() => {
-    // render()
-}, 50);
-
 startBtn.addEventListener('click', () => {
     modal.style.display = "none"
     direction = ''
     snake.forEach(segment => {
        blocks[`${segment.x}-${segment.y}`].classList.add('fill')
     })
-    intervalId = setInterval(() => { render()}, 100)
+    intervalId = setInterval(() => { render()}, 200)
 })
 
 restartBtn.addEventListener('click', restartGame) // reference function that waits until the user click the button 
@@ -129,7 +133,7 @@ function restartGame() {
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.add('fill')
     })
-    intervalId = setInterval(() => {render()}, 100)
+    intervalId = setInterval(() => {render()}, 200)
 
     modal.style.display = 'none'
 }
